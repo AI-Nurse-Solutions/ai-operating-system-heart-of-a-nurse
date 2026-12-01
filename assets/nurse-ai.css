@@ -248,6 +248,16 @@ html[lang="ar"] details.faq summary::after { right: auto; left: 1.2rem; }
 }
 .btn-secondary:hover { color: var(--gold-300); border-color: var(--gold-300); }
 .btn-quiet { background: var(--teal-100); color: var(--teal-600); }
+/* Patty's Way In — spotlight CTA (added 30 Nov 2026): linen field, teal ring, third in
+   the hero so it reads as the human door rather than a competing primary action. */
+.btn-spotlight {
+  background: var(--linen-50); color: var(--navy-900);
+  border: 2px solid var(--teal-600); font-weight: 700;
+}
+.btn-spotlight:hover, .btn-spotlight:focus-visible {
+  background: var(--white); color: var(--navy-900); border-color: var(--teal-500);
+  box-shadow: 0 0 0 3px rgba(29,156,153,.28);
+}
 .btn-sm { padding: .5rem 1.15rem; font-size: .95rem; }
 
 /* ---------- Hero ---------- */

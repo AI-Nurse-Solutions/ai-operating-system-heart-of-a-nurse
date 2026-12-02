@@ -35,7 +35,10 @@
   .help p { color: var(--ink-600); }
   .help .fine { font-size: .98rem; color: var(--ink-600); margin-top: 1.1rem; }
 
-  @media (max-width: 980px) { .door-grid { grid-template-columns: 1fr; } }
+  .routes { display: grid; gap: 1.4rem; grid-template-columns: 1fr 1fr; margin: .6rem 0 1.2rem; }
+  .route h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--teal-600); margin: 0 0 .5rem; }
+  .route p { font-size: 1.02rem; }
+  @media (max-width: 980px) { .door-grid { grid-template-columns: 1fr; } .routes { grid-template-columns: 1fr; } }
 </style>
 <script type="application/ld+json">
 {
@@ -70,7 +73,7 @@
       <p class="kicker">Start simple</p>
       <h1>Too much to choose from? Start with one door.</h1>
       <p class="lede">Nurse AI OS is a whole ecosystem: a knowledge base, a quiz, an app, a community hub, and a way to run AI privately on your own machine. That is a lot to meet on a first visit. This page reduces it to one question — who are you? — and then shows you the same three choices, in your own language.</p>
-      <p class="wayin-note"><strong>Nothing here requires an account.</strong> Read, try the quiz, and decide later.</p>
+      <p class="wayin-note"><strong>Nothing here requires an account.</strong> Read, try the quiz, and decide later. If you want it set up step by step, the <a href="https://lamplighter-advisor.vercel.app/" target="_blank" rel="noopener" style="color:var(--gold-300)">Lamplighter Setup Advisor</a> walks you through it one decision at a time.</p>
     </div>
   </section>
 
@@ -121,11 +124,22 @@
   <section class="help">
     <div class="container">
       <div class="card">
-        <h2>Want someone with you while you set it up?</h2>
-        <p>The whole platform is free and open source, and you are welcome to do this alone. If you would rather have company — a person who has sat where you are sitting — that exists too.</p>
-        <p class="honest">Nurse AI OS and Hermes are free and open source. You pay for my time and guidance, not for the software.</p>
-        <!-- TODO(Patty + Robert): replace # with the NIN Kajabi product URL before this page goes live. -->
-        <a class="btn btn-primary" href="#">See the setup options →</a>
+        <h2>Two ways to get it set up</h2>
+        <div class="routes">
+          <div class="route">
+            <h3>Set it up yourself, with guidance</h3>
+            <p>The <strong>Lamplighter Setup Advisor</strong> asks what matters to you, where your AI should run, and which model to use — then walks you through your SOUL file, your mission, and a small agent team, one step at a time.</p>
+            <a class="btn btn-quiet" href="https://lamplighter-advisor.vercel.app/" target="_blank" rel="noopener">Open the Lamplighter Setup Advisor ↗</a>
+            <p class="fine">Free. No account, no payment, and it does not store your conversation.</p>
+          </div>
+          <div class="route">
+            <h3>Have someone sit with you</h3>
+            <p>If you would rather have company — a person who has sat where you are sitting — that exists too. We set it up together, on your machine, and you keep the keys.</p>
+            <p class="honest">Nurse AI OS and Hermes are free and open source. You pay for my time and guidance, not for the software.</p>
+            <!-- TODO(Patty + Robert): replace # with the NIN Kajabi product URL before this page goes live. -->
+            <a class="btn btn-primary" href="#">See the setup options →</a>
+          </div>
+        </div>
         <p class="fine">Setup help is offered through the Nurse Intelligence Network, the for-profit side of this work. Nothing on this page is a clinical service, and nothing here creates a nurse–patient relationship.</p>
       </div>
     </div>

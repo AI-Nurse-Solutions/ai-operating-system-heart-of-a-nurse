@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bring Us Your Wishes</title>
+<meta name="description" content="Three wishes for your life, heard by a nurse. A short, private intake from a fellow nurse.">
+<meta property="og:title" content="Bring Us Your Wishes">
+<meta property="og:description" content="Three wishes for your life, heard by a nurse. Five minutes, private, skip anything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f7;--ink:#14302f;--soft:#4d6664;--teal:#1f6f6a;--teal-deep:#14504c;--warm:#e8a15c;--card:#ffffff;--line:#d9e3e1}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1f1e;--ink:#e9f1ef;--soft:#a9bdba;--teal:#4fb3aa;--teal-deep:#2d8a82;--warm:#f0b37a;--card:#162b2a;--line:#284241}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,20px) 48px}
+.badge{display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-weight:600;font-size:15px;margin-bottom:20px}
+.badge svg{flex:none}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(36px,6vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 20px}
+.lede{font-size:clamp(18px,2.2vw,20px);color:var(--ink);margin:0 0 28px;max-width:36em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card b{display:block;font-size:16px;margin-bottom:2px}
+.card span{color:var(--soft);font-size:15px}
+.start{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:15px 30px;font:600 18px "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none;min-height:52px}
+.start:hover{background:var(--teal-deep)}
+.start:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.small{color:var(--soft);font-size:15px;margin-top:14px}
+#formbox{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#formbox iframe{display:block;width:100%;min-height:1400px;border:0}
+.sig{display:flex;gap:14px;align-items:center;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.sig .dot{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;flex:none}
+.sig p{margin:0;font-size:15px;color:var(--soft)}
+.sig strong{color:var(--ink)}
+footer{color:var(--soft);font-size:13px;text-align:center;padding:0 20px 32px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="badge">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.4-9.2C1.3 8.6 3.4 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.7 3.6 4.4 6.8C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    The nurse will see you now
+  </div>
+  <h1>Bring us your wishes.</h1>
+  <p class="lede">Imagine a nurse sitting down with you, not to take your vitals, but to ask what you'd wish for. Three wishes for each part of your life: work, home, family, money, learning, community. Tell us, and we'll see what we can build to help you get there.</p>
+
+  <div class="cards">
+    <div class="card"><b>About 5 minutes</b><span>Skip anything you like. Nothing is required.</span></div>
+    <div class="card"><b>Read by nurses</b><span>Your answers go to me and a small group of nurses I work with.</span></div>
+    <div class="card"><b>Never sold or shared</b><span>Not with your employer, not posted with your name. Ask and we'll delete it.</span></div>
+  </div>
+
+  <button class="start" id="start" type="button">Start my intake</button>
+  <p class="small">What you might get back: a short course, a how-to video, a download you can use today, a call, or an introduction to someone who can help.</p>
+
+  <div id="formbox" hidden></div>
+
+  <div class="sig">
+    <div class="dot">R</div>
+    <p><strong>Robert, a fellow nurse</strong><br>I'm here to help you get ahead. I've picked up a few things along the way, and I'd like to put them to work for you. Start with what you actually need.</p>
+  </div>
+</main>
+<script>
+{
+  const FORM = "https://form.jotform.com/263356883811061";
+  const params = new URLSearchParams(location.search);
+  const raw = (params.get("source") || params.get("s") || params.get("utm_source") || "direct").toLowerCase();
+  const source = raw.replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "direct";
+  const box = document.getElementById("formbox");
+  const btn = document.getElementById("start");
+  btn.addEventListener("click", () => {
+    if (!box.firstChild) {
+      const f = document.createElement("iframe");
+      f.title = "Three wishes intake form";
+      f.src = FORM + "?source=" + encodeURIComponent(source);
+      f.setAttribute("allow", "fullscreen");
+      box.appendChild(f);
+    }
+    box.hidden = false;
+    btn.hidden = true;
+    box.scrollIntoView({behavior: "smooth", block: "start"});
+  });
+}
+</script>
+</body>
+</html>

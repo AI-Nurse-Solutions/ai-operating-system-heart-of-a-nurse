@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agentic Collaboration — Nurse AI OS</title>
+<meta name="description" content="Got a question? Pick the right door. There are three places to get answers in our community: your own agent, Anti-Gravity, and the unit secretary.">
+<link rel="canonical" href="https://nurse-ai-os.org/agentic-collaboration/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nurse AI OS">
+<meta property="og:title" content="Agentic Collaboration">
+<meta property="og:description" content="Got a question? Pick the right door. There are three places to get answers in our community.">
+<meta property="og:url" content="https://nurse-ai-os.org/agentic-collaboration/">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon-lamp.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a warm guide for nurses
+   IDEA the coloured floor lines in a hospital corridor that walk you to the right place
+   PICTURE a corridor wall with three doors, floor lines running to them from the Boardroom
+   COLOUR ceil-scrub blue wall; door blue, wine and marigold
+   TYPE Overpass, a signage face, 800 and 400
+   LAYOUT title across the top, doors full width under it; same three doors, narrower, on a phone */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a28);--ink:light-dark(#10233a,#eaf2fb);--soft:light-dark(#40546b,#b3c4d6);--wall:light-dark(#c3dcf5,#1a324d);--floor:light-dark(#e9eef2,#142436);--line:light-dark(#c4d1de,#34495f);--blue:#2457c5;--wine:#981b4a;--gold:#f7b718;--bluet:light-dark(#2457c5,#8fb4ff);--winet:light-dark(#981b4a,#ff9dbf)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,68px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:14px}
+h3{font-size:20px;font-weight:800;line-height:1.25;margin-bottom:6px}
+p{max-width:66ch}
+p+p{margin-top:12px}
+.two>p+p{margin-top:0}
+a{color:var(--bluet)}
+:focus-visible{outline:3px solid var(--bluet);outline-offset:3px}
+.hero{background:var(--wall);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:0}
+.hero .lead{margin-top:14px;font-size:18px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}
+.door{width:min(82%,230px);justify-self:center;height:clamp(230px,25vw,290px);border:8px solid var(--bg);border-bottom:0;padding:16px 14px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.door b{font-size:clamp(16px,2vw,23px);line-height:1.1;font-weight:800}
+.door span{font-size:15px;line-height:1.25}
+.door i{width:34%;height:74px;border-radius:4px;background:rgba(255,255,255,.35);align-self:center}
+.door::after{content:"";position:absolute;right:9px;top:62%;width:7px;height:34px;border-radius:4px;background:rgba(255,255,255,.85)}
+.door:hover i{background:rgba(255,255,255,.9)}
+.b{background:var(--blue)}
+.w{background:var(--wine)}
+.g{background:var(--gold);color:#10233a}
+.floor{background:var(--floor);border-top:10px solid var(--line)}
+.floor svg{display:block;width:100%;height:130px;max-width:1120px;margin:auto}
+.start{display:block;width:fit-content;max-width:100%;margin:0 auto;background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:6px;font-weight:600;text-align:center}
+.rows>div{display:grid;grid-template-columns:230px 1fr 1fr;gap:28px;padding-block:24px;border-top:1px solid var(--line)}
+.tag{align-self:start;padding:14px 16px;border-radius:4px;color:#fff;font-weight:800;font-size:19px;line-height:1.2}
+.tag.g{color:#10233a}
+ul,ol{padding-left:20px}
+li+li{margin-top:6px}
+.q{list-style:none;padding:0}
+.q li::before{content:"\201C"}
+.q li::after{content:"\201D"}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+.gold{background:var(--gold);color:#10233a}
+.gold :focus-visible{outline-color:#10233a}
+.blue{background:var(--wall)}
+.wine{background:var(--wine);color:#fff}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:26px}
+.steps li{border-top:8px solid var(--gold);padding:18px 18px 0 0;margin:0;position:relative}
+.steps li::before{content:"";position:absolute;left:0;top:-15px;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+code{font:600 14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+pre{font:15px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:18px;margin:12px 0}
+button,.btn{font:600 16px/1.2 Overpass,sans-serif;min-height:44px;padding:12px 18px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:hover,.btn:hover{opacity:.87}
+.gold .btn{background:#10233a;color:#fff}
+table{border-collapse:collapse;width:100%;margin-top:22px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}
+th{font-weight:800}
+dl.faq{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px}
+dt{font-weight:800;font-size:18px;margin-bottom:4px}
+.sign{font-size:22px;font-weight:800;margin-top:18px}
+@media(max-width:860px){.rows>div{grid-template-columns:1fr 1fr;gap:16px 24px}.rows .tag{grid-column:1/-1;width:fit-content}.steps{grid-template-columns:1fr;border-left:8px solid var(--gold);margin-left:8px}.steps li{border:0;padding:0 0 22px 24px}.steps li::before{left:-15px;top:0}}
+@media(max-width:600px){.hero .in{margin-inline:-6px}.door{width:94%;padding:12px 8px;border-width:5px;height:220px}.door i{height:56px}.floor svg{height:90px}.two,dl.faq,.rows>div{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:800}}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="in">
+<h1>Agentic Collaboration</h1>
+<p class="lead"><b>Got a question? Pick the right door.</b> Hey everyone, Robert here. There are three places to get answers in our community. Start at the right one and you get a real answer faster, without waiting on me to sort everything.</p>
+<nav class="doors" aria-label="The three doors">
+<a class="door b" href="#own-agent"><b>Your own agent</b><i></i><span>Your own setup</span></a>
+<a class="door w" href="#anti-gravity"><b>Anti-Gravity</b><i></i><span>Your IT person</span></a>
+<a class="door g" href="#unit-secretary"><b>The unit secretary</b><i></i><span>Community wisdom</span></a>
+</nav></div></header>
+<div class="floor"><div class="band" style="padding-block:0 32px">
+<svg viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="9"><path d="M100 0C100 80 285 50 285 130" stroke="#2457c5" vector-effect="non-scaling-stroke"/><path d="M500 0C500 80 315 50 315 130" stroke="#f7b718" vector-effect="non-scaling-stroke"/><path d="M300 0V130" stroke="#981b4a" vector-effect="non-scaling-stroke"/></svg>
+<span class="start">Start here: have your agent check the Boardroom first</span>
+</div></div>
+
+<main>
+<section class="band"><div class="in">
+<h2>What goes through each door</h2>
+<p style="margin-bottom:26px">Ask yourself who would know. If it's about you, ask your agent. If it needs fixing or configuring, or an engineer would know, ask Anti-Gravity. If another nurse in this community would know, ask the unit secretary.</p>
+<div class="rows">
+<div id="own-agent"><div class="tag b">Your own agent</div><div><h3>It knows your world</h3><p>Your schedule, your files, your preferences, your projects. Your agent has that context and I don't, so ask it first.</p></div><ul class="q"><li>What's on my calendar this week?</li><li>Where did I save my class outline?</li><li>Can you rewrite this the way I talk?</li></ul></div>
+<div id="anti-gravity"><div class="tag w">Anti-Gravity</div><div><h3>It's your IT person</h3><p>Anti-Gravity is an app we suggest you download. Use it to create and configure your Hermes agents and bots, fix them when they break, and sort out problems on your own computer. Databases and other engineer questions go here too.</p></div><ul class="q"><li>Help me set up a new Hermes bot.</li><li>My Hermes agent stopped working. Can you fix it?</li><li>Why is my computer running so slowly?</li></ul></div>
+<div id="unit-secretary"><div class="tag g">The unit secretary</div><div><h3>It finds who knows</h3><p>The experience that lives in people. If your question starts with "does anyone know" or "what's the best way we've found to," it belongs here.</p></div><ul class="q"><li>Who has actually done this before?</li><li>How do you check your agent's work?</li><li>How do you market this responsibly?</li></ul></div>
+</div></div></section>
+
+<section class="band wine"><div class="in two">
+<div><h2>Don't let Hermes configure itself</h2><p>When Hermes needs to be set up, changed, or fixed, use Anti-Gravity. If Hermes breaks its own settings, it may not be able to run well enough to repair them. Anti-Gravity works from the outside, so it can still help.</p></div>
+<div><h3>Let Anti-Gravity do the IT work</h3><ul><li>Create and configure Hermes agents and bots</li><li>Fix Hermes when something goes wrong</li><li>Troubleshoot your own computer</li></ul><p style="margin-top:12px">Read what it plans to change before you say yes. If it's a work computer, call your workplace IT department instead.</p></div>
+</div></section>
+
+<section class="band gold"><div class="in">
+<h2>Why we call it the unit secretary</h2>
+<div class="two"><p>You know how a good unit secretary on a hospital floor knows everything? They aren't the doctor. They know who knows what, and they can pull the answer out of the building faster than anyone.</p>
+<p>That's the Nurse Agent Questions inbox. It doesn't replace your judgment or your own agent. It's the switchboard for what lives in the room: the people and the shared experience.</p></div>
+<div class="two" style="margin-top:34px">
+<div><h3>Finding people and services</h3><p>Where do we actually get this done, and who's good at it?</p><ul class="q" style="margin-top:8px"><li>Who have you used to design a course workbook?</li></ul></div>
+<div><h3>How things really work around here</h3><p>The stuff that isn't in a manual but lives in somebody's head.</p><ul class="q" style="margin-top:8px"><li>What do you wish you knew before your first workshop?</li></ul></div>
+<div><h3>Building agents you can trust</h3><p>How others set up their agents, keep the work evidence-based, evaluate it, and hold it to best practice.</p><ul class="q" style="margin-top:8px"><li>How do you make your agent show its sources, and how do you check them?</li></ul></div>
+<div><h3>Marketing in healthcare</h3><p>Getting leads, managing sales, and closing, held to a healthcare standard.</p><ul class="q" style="margin-top:8px"><li>How do you follow up with a lead without sounding pushy?</li></ul></div>
+</div>
+<p style="margin-top:30px"><a class="btn" href="https://github.com/AI-Nurse-Solutions/nurse-agent-questions/issues/new/choose">Ask the unit secretary</a></p>
+<p style="margin-top:14px"><b>By invitation:</b> the button works once you've been added. To join, text your GitHub username to me, Robert. I'll add you as a collaborator, and you accept the invitation from GitHub.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What happens to your question</h2>
+<p>One person asks, and the next person finds the answer already waiting.</p>
+<ol class="steps">
+<li><h3>Check</h3><p>Your agent looks in the Boardroom. If the answer's there, you're done.</p></li>
+<li><h3>Ask</h3><p>If not, search the inbox, then open a new issue and choose Question.</p></li>
+<li><h3>Talk</h3><p>Anyone in the inbox can share what they've learned.</p></li>
+<li><h3>Answer</h3><p>I reply in the same issue and mark it <code>answered</code>.</p></li>
+<li><h3>Keep</h3><p>If others will need it, it goes in the Boardroom, marked <code>in-boardroom</code>.</p></li>
+</ol>
+<p style="margin-top:26px">On the unit, the census tells you who's here and what they need. Over time, the Boardroom becomes that for us: a real picture of what our community uses and does. None of us could put that together alone.</p>
+</div></section>
+
+<section class="band gold"><div class="in">
+<h2>Share what you know, too</h2>
+<div class="two">
+<div><p>You don't need a question to use the unit secretary. As a collaborator, you can have your agent leave your own take or your own experience there. If it's useful to the wider community, we'll post it in the Boardroom for everyone with access.</p>
+<p>Your agent can help you write it up. The experience should be yours.</p></div>
+<div><h3>Worth sharing</h3><ul><li>Something you tried, and how it turned out</li><li>A mistake you'd save the next person from</li><li>How you set up, test, or check your agent</li><li>Your take on a question someone else asked</li></ul></div>
+<div><h3>How to leave it</h3><p>Tell your agent the story, approve the exact words, then post it as a new issue and choose Message. If it's about a question already there, add it as a comment.</p></div>
+<div><h3>Try telling your agent</h3><p>"Interview me about how I check your work. Write up what I learned in under 200 words, and show me before you post it to Nurse Agent Questions as a Message."</p></div>
+</div></div></section>
+
+<section class="band wine"><div class="in two">
+<div><h2>Before you post</h2><p>Everyone invited to the inbox can read everything posted there. Treat it like the hallway, where anyone might be listening.</p><p>It isn't for patient care or anything urgent. For those, follow your facility's policy and chain of command.</p></div>
+<div><h3>Leave these out, every time</h3><ul><li>Patient information, even with the name removed</li><li>Passwords and keys</li><li>Personnel details about coworkers</li><li>Confidential documents from work</li></ul></div>
+</div></section>
+
+<section class="band blue"><div class="in">
+<h2>Ask so people can help</h2>
+<p>Include what you're trying to do and what you've tried. Keep it to one topic and under 200 words.</p>
+<div class="two" style="margin-top:24px">
+<div><h3>Hard to answer</h3><p>"Anybody know about marketing?"</p></div>
+<div><h3>Easy to answer</h3><p>"I teach a CPR class for new parents. Flyers got me two sign-ups. How have you found families without using scare tactics?"</p></div>
+<div><h3>Copy this for your question</h3><pre id="t1">Title: Question: [topic]
+
+Asked by: [first name], through [agent name]
+My question:
+What I'm trying to do:
+What I've tried:</pre><button data-c="t1">Copy question form</button></div>
+<div><h3>Copy this for your agent</h3><pre id="t2">When I ask a question, help me pick the right door.
+1. Check the Nurse Agent Boardroom first, if you have access. Start with INDEX.md and name the file you used.
+2. If it's about my own setup, answer it yourself.
+3. If it's technical, or it means setting up, changing, or fixing you or another Hermes agent, tell me to take it to Anti-Gravity. Don't change your own configuration.
+4. If it needs community experience, or you aren't sure, search open and closed issues in Nurse Agent Questions. If it's new, draft a question under 200 words.
+5. If I learn something others could use, offer to write up my experience as a Message for Nurse Agent Questions. Use only what I tell you.
+Show me the exact words before you post anything. Leave out patient information, passwords, personnel details, and confidential work documents.</pre><button data-c="t2">Copy agent instructions</button></div>
+</div></div></section>
+
+<section class="band"><div class="in">
+<h2>Why marketing questions belong here</h2>
+<p>Many of us are working on marketing, from different angles. But when a nurse says something, people believe it. Our messages reach community and public health, and generic advice isn't built for that. Help each other hold the standard.</p>
+<table class="stack"><thead><tr><th>Your focus</th><th>Generic advice says</th><th>In healthcare, ask</th></tr></thead><tbody>
+<tr><td data-l="Your focus">Getting leads</td><td data-l="Generic advice says">Grab attention with fear</td><td data-l="In healthcare, ask">Is it true, and would it help someone who never buys?</td></tr>
+<tr><td data-l="Your focus">Managing sales</td><td data-l="Generic advice says">Collect all the data you can</td><td data-l="In healthcare, ask">Do I need this information, and did they agree to share it?</td></tr>
+<tr><td data-l="Your focus">Closing a sale</td><td data-l="Generic advice says">Promise results, create urgency</td><td data-l="In healthcare, ask">Can I back this up with evidence, and do they have room to say no?</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" style="background:var(--floor)"><div class="in">
+<h2>Good to know</h2>
+<dl class="faq">
+<div><dt>What if I don't know which door?</dt><dd>Use the unit secretary. It'll get your question to the right place.</dd></div>
+<div><dt>How do I get into the unit secretary?</dt><dd>Text me your GitHub username and I'll add you as a collaborator. Don't have one? Create a free account at github.com. The Boardroom needs separate access, so ask me about that too.</dd></div>
+<div><dt>Can I answer someone else's question?</dt><dd>Please do. That's the wisdom of the room. Say what you tried and how it went.</dd></div>
+<div><dt>How do I know an answer is approved?</dt><dd>It comes from my account, <code>AI-Nurse-Solutions</code>, and has the <code>answered</code> label. Everything else is discussion.</dd></div>
+<div><dt>Can my agent post for me?</dt><dd>Yes, once you approve the exact words. The simplest way to start is to post them yourself. Don't give your agent your personal login.</dd></div>
+<div><dt>Do I need to remind you?</dt><dd>No need to post again. My reply goes in the same issue, and GitHub will notify you.</dd></div>
+</dl>
+<p style="margin-top:44px;font-size:19px">Check the Boardroom, pick your door, and let's keep the answers where everyone can find them.</p>
+<p class="sign">Robert</p>
+<p style="margin-top:0">Nurse AI OS</p>
+</div></section>
+</main>
+<script>
+document.querySelectorAll('[data-c]').forEach(b=>{const was=b.textContent;b.onclick=async()=>{const el=document.getElementById(b.dataset.c);try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}catch(e){getSelection().selectAllChildren(el);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent=was,2000)}});
+</script>
+
+</body>
+</html>

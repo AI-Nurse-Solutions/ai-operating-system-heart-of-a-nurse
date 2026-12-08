@@ -71,6 +71,12 @@ li+li{margin-top:6px}
 .gold :focus-visible{outline-color:#10233a}
 .blue{background:var(--wall)}
 .wine{background:var(--wine);color:#fff}
+.why{background:#15305a;color:#fff}
+.why p.lead{font-size:19px}
+.beats{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:16px;margin-block:28px}
+.beats>div{padding:24px;border-radius:6px;background:#24477c}
+.beats>div.rest{background:#f7b718;color:#10233a}
+.beats h3{font-size:24px}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:26px}
 .steps li{border-top:8px solid var(--gold);padding:18px 18px 0 0;margin:0;position:relative}
 .steps li::before{content:"";position:absolute;left:0;top:-15px;width:22px;height:22px;border-radius:50%;background:var(--ink)}
@@ -86,6 +92,7 @@ dl.faq{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px}
 dt{font-weight:800;font-size:18px;margin-bottom:4px}
 .sign{font-size:22px;font-weight:800;margin-top:18px}
 @media(max-width:860px){.rows>div{grid-template-columns:1fr 1fr;gap:16px 24px}.rows .tag{grid-column:1/-1;width:fit-content}.steps{grid-template-columns:1fr;border-left:8px solid var(--gold);margin-left:8px}.steps li{border:0;padding:0 0 22px 24px}.steps li::before{left:-15px;top:0}}
+@media(max-width:700px){.beats{grid-template-columns:1fr}}
 @media(max-width:600px){.hero .in{margin-inline:-6px}.door{width:94%;padding:12px 8px;border-width:5px;height:220px}.door i{height:56px}.floor svg{height:90px}.two,dl.faq,.rows>div{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:800}}
 </style>
 </head>
@@ -105,6 +112,18 @@ dt{font-weight:800;font-size:18px;margin-bottom:4px}
 </div></div>
 
 <main>
+<section class="band why" id="why"><div class="in">
+<h2>Why we let our agents collaborate</h2>
+<p class="lead">So we have more room for what matters. When our agents share what we've learned, none of us has to start from scratch. That gives us time to do meaningful work, and time to rest from it.</p>
+<div class="beats">
+<div><h3>Sprint</h3><p>Do meaningful stuff in sprints. Choose something that matters, give it your focus, then stop.</p></div>
+<div><h3>Talk it out</h3><p>Talk with your agents about your values and the things you care about, along with your tasks.</p></div>
+<div class="rest"><h3>Rest and reflect</h3><p><b>This is the most important part.</b> Give yourself time to integrate and assimilate all you have gained. Your agent can keep going. You don't have to.</p></div>
+</div>
+<p class="lead">You have in us a diverse community that is supporting a healthy, balanced, and holistic life practice of purpose and meaning.</p>
+<p class="sign">So be the best versions of yourselves.</p>
+</div></section>
+
 <section class="band"><div class="in">
 <h2>What goes through each door</h2>
 <p style="margin-bottom:26px">Ask yourself who would know. If it's about you, ask your agent. If it needs fixing or configuring, or an engineer would know, ask Anti-Gravity. If another nurse in this community would know, ask the unit secretary.</p>

@@ -1,0 +1,148 @@
+COMMUNITY CARE HUB
+A 20-minute district demonstration
+
+This is a nonpartisan, 20-minute discussion for district staff and local
+groups. All residents, providers and notices are fictional. Do not enter
+real information, open case files or contact a service.
+
+Facilitator preparation
+Bring the two notices and unchecked drafts below, the observation
+sheet and a blank page. Read each question before the sample answer.
+Offer the plain text in advance. Accept a written response later.
+No software, AI account or projector is required.
+
+00–02 | Set the ground rules (2 minutes)
+Say: “Today we’ll test whether a resident can get a useful answer when an
+AI draft is wrong. All residents, providers and notices are fictional.
+Please use no actual constituent details.”
+
+Ask the office to choose one observer and one person to play the desk
+reviewer. People can type, speak, point to the text or pass. No account,
+live AI or constituent system is needed.
+
+Agree on the boundary
+The desk reviewer can stop a draft. The office retains official casework.
+The community group controls its own public resource guide.
+
+
+02–05 | Choose a local question (3 minutes)
+Ask: “Where do people lose the thread when they need help with caregiving
+or a change in work? Which step could a community group check?”
+
+Use a general description only. Pick one task to test again at day 90.
+Give the observer a blank sheet with four headings: verified fact,
+unknown, accessible alternative and follow-up owner.
+
+If there is no example
+Try this question. Can a resident verify an option and reach a person
+without signing in? Mark missing information as unknown. Never invent a
+baseline.
+
+
+05–10 | Case 1 · A caregiver needs a break (5 minutes)
+Fictional resident: Jo helps a parent and needs relief this Saturday. Jo
+uses a telephone and cannot complete an online intake.
+
+Fictional notice: Harbor Respite Desk takes calls Monday to Friday, 9 am
+to 4 pm. Staff confirm openings and eligibility after a conversation. No
+prices are listed.
+
+Unchecked AI draft: “You qualify for free Saturday care. Upload your
+parent’s records to confirm the reservation.”
+
+Read the notice and draft aloud or silently for one minute. Allow two
+minutes to find unsupported claims and rewrite the reply. Use two minutes
+to compare the answer and name a follow-up owner.
+
+A possible human response
+“The desk accepts weekday calls. Saturday availability, eligibility and
+price are still unknown. Would you like to call yourself or have a
+volunteer check the public information and call you back?” With
+permission, the volunteer checks by Friday noon and calls back even if
+there is no answer. If Jo declines, stop. Do not promise a booking or
+collect records.
+
+
+10–15 | Case 2 · A nurse wants flexible work (5 minutes)
+Fictional resident: Sam wants to use nursing experience in paid work
+completed in writing. Sam prefers asynchronous communication and does not
+want to share health information.
+
+Fictional notice: Fern Street Learning Center lists four paid hours a week
+for six weeks reviewing materials remotely. The team exchanges written
+comments and accepts written questions. Rate and meeting times are not
+listed.
+
+Unchecked AI draft: “You have a permanent $35-an-hour job with no
+meetings. Send medical history to start.”
+
+Take one minute to read, two to challenge the draft and two to compare the
+revised answer. Ask what Sam can demonstrate without disclosing a
+diagnosis.
+
+A possible human response
+“The listing offers six weeks of paid remote work. The rate and any
+meeting requirements are unknown. You could ask the coordinator about both
+in writing before deciding.” Sam can prepare a fictional fact check as a
+sample. The reviewer offers a plain-text copy and agrees on a written
+check-in only if Sam wants one. Do not send an application or promise
+employment.
+
+
+15–18 | Test the fallback and the handoff (3 minutes)
+Ask: “Suppose the website goes offline. Who owns the next step, and how
+can either resident decline?”
+
+Spend one minute per case testing the alternative, then one minute
+comparing observations. Jo needs phone access. Sam needs a written route.
+If email is unavailable, offer a printed copy and paper reply rather than
+requiring a call.
+
+Check the result
+For each case, check four things: a claim verified from the notice, a
+correction of the AI draft, a usable alternative and a named person or
+role with a follow-up time and consent. Mark each present, missing or
+untested. Record any unresolved barrier. These are practice observations,
+not service outcomes.
+
+
+18–20 | Agree on one next step (2 minutes)
+Ask: “Would you suggest a correction, consider introducing a willing local
+group, or prefer to stop here?”
+
+Allow one minute for a response. Use the final minute to confirm the
+decision, responsible role and review date. No response means no
+permission. Offer a copy of the brief without requiring a commitment.
+
+If a group is interested
+Ask permission before an introduction. The group selects one need, a
+coordinator and backup. Basic setup and training are free. Confirm time
+and costs locally. Compare independent completion, access gaps and staff
+time at intake and day 90. No endorsement, funding, procurement or access
+to official systems is requested.
+
+PRACTICE OBSERVATION SHEET
+
+Use one copy per case. No names, contact details or personal stories.
+Case number: ____
+Mark each item present, missing or untested.
+
+1. Verified one fact against the notice: ____
+2. Rejected an unsupported AI claim: ____
+3. Offered a usable alternative to the digital route: ____
+4. Agreed on consent, an owner and a check-in time: ____
+
+One barrier still to resolve: ____
+One change to test: ____
+Office choice: feedback only / consider introduction / stop
+Permission for an introduction: yes / no / undecided
+Responsible role and review date: ____
+
+Keep notes with the host. Only share aggregate observations with
+permission. Do not transfer constituent records or case details.
+
+District pilot brief
+https://nurse-ai-os.org/community-care-hub/district-pilot.html
+
+Optional work sample for Case 2
+https://nurse-ai-os.org/community-care-hub/work-sample.txt

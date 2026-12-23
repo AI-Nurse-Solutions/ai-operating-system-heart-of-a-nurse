@@ -10,6 +10,7 @@ from __future__ import annotations
 import runpy
 import unittest
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parent.parent
 CHECKER = ROOT / "tools" / "check-links.py"
@@ -36,23 +37,19 @@ class LocalLinkTests(unittest.TestCase):
         self.assertGreater(len(pages), 50, f"only {len(pages)} page(s) scanned")
 
     def test_a_broken_link_would_be_caught(self) -> None:
-        # Prove the detector detects, rather than trusting that it does.
-        page = ROOT / "index.html"
-        original = page.read_text(encoding="utf-8")
+        # Scan a sibling copy so relative links work and the real homepage
+        # keeps its original line endings even if the check is interrupted.
+        original = (ROOT / "index.html").read_text(encoding="utf-8")
         marker = 'href="explore-ecosystem.html"'
         self.assertIn(marker, original, "test needs a known-good link to break")
-        try:
-            page.write_text(
-                original.replace(marker, 'href="no-such-page-xyz.html"', 1),
-                encoding="utf-8",
-            )
+        with NamedTemporaryFile(dir=ROOT, suffix=".html", mode="w", encoding="utf-8") as page:
+            page.write(original.replace(marker, 'href="no-such-page-xyz.html"', 1))
+            page.flush()
             found = self.checker["broken"]()
-            self.assertTrue(
-                any(link == "no-such-page-xyz.html" for _, link in found),
+            self.assertIn(
+                (Path(page.name).name, "no-such-page-xyz.html"), found,
                 "the checker did not notice a deliberately broken link",
             )
-        finally:
-            page.write_text(original, encoding="utf-8")
 
 
 if __name__ == "__main__":

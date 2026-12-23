@@ -5,12 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patty's Way In — Start with one door | Nurse AI OS</title>
 <link rel="canonical" href="https://nurse-ai-os.org/way-in.html">
+<link rel="icon" href="assets/img/favicon-lamp.svg" type="image/svg+xml">
 <meta name="description" content="A simpler way into Nurse AI OS: three doors — one for anyone, one for nurses and clinicians, one for physicians — with the same three choices inside each, and a plain explanation of what is free and what is paid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/nurse-ai.css">
 <style>
+  .wayin-page .nav-bar a { display: flex; align-items: center; min-width: 44px; min-height: 44px; }
+  @media (max-width: 620px) {
+    .wayin-page .nav-bar { gap: .4rem; }
+    .wayin-page .nav-links {
+      display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem .75rem; line-height: 1.25;
+    }
+    .wayin-page .nav-cta { justify-content: center; text-align: center; }
+  }
+
   .wayin-hero { background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 60%, #1c4258 100%); color: #e8eef4; padding: 4rem 0 3.4rem; }
   .wayin-hero .kicker { color: var(--gold-300); text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; font-weight: 700; }
   .wayin-hero h1 { color: #fff; max-width: 20ch; }
@@ -51,22 +62,22 @@
 }
 </script>
 </head>
-<body>
+<body class="wayin-page">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="index.html">Nurse AI OS</a>
-    <nav aria-label="Main">
+  <nav class="nav-bar" aria-label="Primary navigation">
+    <a class="brand" href="index.html"><span class="lamp" aria-hidden="true">🕯️</span> Nurse AI OS</a>
+    <div class="nav-links">
       <a href="explore-ecosystem.html">Explore ecosystem</a>
       <a href="about.html">About</a>
-      <a href="soul-quiz.html">SOUL Quiz</a>
       <a href="community-care-hub/">Community Care Hub</a>
-    </nav>
-  </div>
+      <a class="nav-cta" href="soul-quiz.html">Take the SOUL Quiz</a>
+    </div>
+  </nav>
 </header>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 
   <section class="wayin-hero">
     <div class="container">
@@ -109,11 +120,11 @@
           <h2 id="door-physician">I'm a physician</h2>
           <p class="who">For physicians with management, teaching, or business responsibilities — and for anyone exploring a restorative, non-clinical use of AI.</p>
           <ul>
-            <li>The physician companion pathway, in the ecosystem map</li>
+            <li>The physician companion pathway</li>
             <li>Non-clinical uses only: planning, teaching, writing, projects</li>
             <li>The same Community Care Hub, from a clinician's seat</li>
           </ul>
-          <a class="btn btn-primary btn-sm" href="explore-ecosystem.html">See the physician pathway →</a>
+          <a class="btn btn-primary btn-sm" href="physician.html">See the physician pathway →</a>
           <a class="btn btn-quiet btn-sm" href="community-care-hub/">Visit the Community Care Hub</a>
         </article>
 
@@ -136,8 +147,7 @@
             <h3>Have someone sit with you</h3>
             <p>If you would rather have company — a person who has sat where you are sitting — that exists too. We set it up together, on your machine, and you keep the keys.</p>
             <p class="honest">Nurse AI OS and Hermes are free and open source. You pay for my time and guidance, not for the software.</p>
-            <!-- TODO(Patty + Robert): replace # with the NIN Kajabi product URL before this page goes live. -->
-            <a class="btn btn-primary" href="#">See the setup options →</a>
+            <a class="btn btn-quiet" href="offers.html">See the setup options →</a>
           </div>
         </div>
         <p class="fine">Setup help is offered through the Nurse Intelligence Network, the for-profit side of this work. Nothing on this page is a clinical service, and nothing here creates a nurse–patient relationship.</p>
@@ -155,5 +165,6 @@
   </div>
 </footer>
 
+<script src="assets/site-shell.js" defer></script>
 </body>
 </html>

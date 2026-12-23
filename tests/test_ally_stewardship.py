@@ -60,12 +60,26 @@ class AllyStewardshipTests(unittest.TestCase):
             for forbidden in ['fetch(', 'XMLHttpRequest','localStorage','sessionStorage','<script src=', 'https://']:
                 self.assertNotIn(forbidden,text)
     def test_scoped_homepage_preservation(self):
-        import hashlib, re
-        # Frozen origin/main homepage baseline; no git executable or mutable HEAD needed.
-        current=(ROOT/'index.html').read_text()
-        stripped=re.sub(r'<!-- ALLY PATHWAY START -->.*?<!-- ALLY PATHWAY END -->\n\n','',current,flags=re.S)
-        self.assertEqual(hashlib.sha256(stripped.encode()).hexdigest(),"a8d0d5f0f0735977a966c499a3d0303a79a601035c404d2a88a20898904c81c6")
-        self.assertIn('id="ally-stewardship-pathway"',current)
+        import hashlib
+
+        current = (ROOT / 'index.html').read_text(encoding='utf-8')
+        start = '<!-- ALLY PATHWAY START -->'
+        end = '<!-- ALLY PATHWAY END -->\n\n'
+        self.assertEqual(current.count(start), 1)
+        self.assertEqual(current.count(end), 1)
+        before, _, rest = current.partition(start)
+        invitation, marker, after = rest.partition(end)
+        self.assertEqual(marker, end)
+        self.assertIn('id="ally-stewardship-pathway"', invitation)
+        self.assertIn('href="ally.html"', invitation)
+        self.assertIn('href="ally-stewardship.html"', invitation)
+
+        # Reviewed additions since bb417df23 through f9a36419, with EvidenceCompass
+        # now a secondary link. Freeze everything outside the single ally invitation.
+        self.assertEqual(
+            hashlib.sha256((before + after).encode()).hexdigest(),
+            '8db74d76d6dd3244cabdda45f7e697ac6f0426ea4590b555d6c0fb4a21234faa',
+        )
     def test_ci_coverage(self):
         text=(ROOT/'.github/workflows/website-alignment.yml').read_text()
         for token in ['tests/test_ally_stewardship.py','ally-starter/**','downloads/ally-*']:

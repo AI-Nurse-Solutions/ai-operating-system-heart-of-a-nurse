@@ -38,7 +38,16 @@ if(x.alt){const i=add('img','');i.alt=x.alt;i.src=host+'/banner?id='+x.id}
 add('small',x.kind+' / No. '+String(x.id).padStart(3,'0')+' · '+new Date(x.published).toLocaleDateString('en-US',{dateStyle:'long',timeZone:'America/Los_Angeles'}));add('h2',x.heading)
 if(x.parent){const l=add('a','Related bulletin #'+x.parent);l.href='#entry-'+x.parent}
 if(x.event)add('p','Event date · '+x.event)
-add('p',x.body);if(x.credit)add('p','Contribution · '+x.credit)
+const paragraph=add('p',x.body)
+const assessment='https://form.jotform.com/263586623510054'
+if(x.id==14 && x.body.includes(assessment)){
+  const [before,after]=x.body.split(assessment)
+  const link=document.createElement('a')
+  link.href=assessment
+  link.textContent='Take the six-question readiness assessment on Jotform'
+  paragraph.replaceChildren(before,link,after)
+}
+if(x.credit)add('p','Contribution · '+x.credit)
 document.getElementById('list').prepend(a)
 }}).catch(()=>{})
 </script></html>

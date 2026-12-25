@@ -45,14 +45,17 @@ const server = createServer((request, response) => {
 
 await new Promise((resolveListen) => server.listen(0, '127.0.0.1', resolveListen));
 const { port } = server.address();
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' })
+});
 
 try {
   for (const width of [320, 390, 768, 1024, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 844 } });
     const errors = [];
     page.on('console', (message) => {
-      if (message.type() === 'error' && !isOptionalExternal(message.location()?.url)) errors.push(message.text());
+      if (message.type() === 'error' && !isOptionalExternal(message.location()?.url)) errors.push(`${message.location()?.url} ${message.text()}`);
     });
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('response', (response) => {
@@ -105,6 +108,35 @@ try {
       `homepage navigation links must be at least 44px wide at ${width}px: ${geometry.navLinkWidths}`
     );
     await assert.doesNotReject(() => page.getByText('When you paste elsewhere:').waitFor());
+    // Check class tokens even when a button also has a size modifier.
+    const primary = await page.locator('main a.btn-primary').evaluateAll(
+      (links) => links.map((link) => link.getAttribute('href'))
+    );
+    assert.ok(primary.length >= 2 && primary.every((href) => href === 'soul-quiz.html'));
+    assert.ok(await page.locator('#evidencecompass a.btn-quiet[href="evidencecompass.html"]').isVisible());
+    assert.ok(await page.locator('footer a[href="my-path/"]').isVisible());
+
+    await page.locator('a[href="way-in.html"]').click();
+    await page.waitForURL('**/way-in.html');
+    await page.locator('.new-here-bar a').waitFor();
+    assert.equal(await page.locator('.nav-links .nav-cta[href="soul-quiz.html"]').count(), 1);
+    assert.equal(await page.locator('.new-here-bar a').getAttribute('href'), `http://127.0.0.1:${port}/index.html#workbench`);
+    assert.ok(await page.locator('#door-physician').isVisible());
+    assert.ok(await page.locator('a[href="physician.html"]').isVisible());
+    assert.ok(await page.locator('.help a[href="offers.html"]').isVisible());
+    const wayIn = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth > innerWidth,
+      links: [...document.querySelectorAll('.nav-bar a')].map((link) => {
+        const { left, right, height, width } = link.getBoundingClientRect();
+        return { text: link.textContent.trim(), left, right, height, width };
+      })
+    }));
+    assert.equal(wayIn.overflow, false, `Way In must fit at ${width}px`);
+    assert.ok(wayIn.links.length >= 5);
+    for (const link of wayIn.links) {
+      assert.ok(link.left >= 0 && link.right <= width && link.height >= 44 && link.width >= 44,
+        `Way In target "${link.text}" must fit and be at least 44px at ${width}px`);
+    }
     assert.equal(errors.length, 0, `browser console/network errors at ${width}px: ${errors.join(' | ')}`);
     await page.close();
   }
